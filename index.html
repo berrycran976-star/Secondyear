@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1728">
+  <title>BridgeLab | Cable-Stayed Bridge Engineering Explorer</title>
+  <meta name="description" content="A bilingual Civil Engineering learning resource exploring cable-stayed bridge systems, structural components, engineering decisions and public benefits through an interactive 3D model.">
+  <meta property="og:title" content="BridgeLab | Cable-Stayed Bridge Engineering Explorer">
+  <meta property="og:description" content="Explore a cable-stayed bridge in 3D and learn the engineering principles behind its structural system.">
+  <style>
+    :root{--bg:#081321;--panel:#102238;--panel2:#142b43;--ink:#edf5fc;--muted:#a9bdcf;--cyan:#65d5e8;--gold:#f3c878;--line:rgba(193,218,237,.15);--max:1180px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+    a{color:inherit;text-decoration:none}button{font:inherit}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(8,19,33,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.03em}
+    .brandmark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#65d5e8,#257a9c);color:#071522;font-size:20px}
+    .navlinks{display:flex;gap:22px;align-items:center;color:var(--muted);font-size:13px}
+    .navlinks a:hover{color:var(--cyan)}
+    .navright{display:flex;align-items:center;gap:10px}
+    .langbtn,.menuBtn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 13px;cursor:pointer}
+    .menuBtn{display:none}
+    .hero{position:relative;overflow:hidden;padding:90px 0 74px;background:radial-gradient(ellipse at 82% 18%,rgba(49,151,178,.23),transparent 36%),linear-gradient(135deg,#0b1c30 0%,#102d45 54%,#0a1a2b 100%)}
+    .hero:after{content:"";position:absolute;inset:auto -10% -220px 25%;height:420px;border:1px solid rgba(101,213,232,.16);border-radius:50%;transform:rotate(-12deg);pointer-events:none}
+    .heroGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;position:relative;z-index:1}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+    h1{font-size:clamp(38px,5.4vw,68px);line-height:1.08;letter-spacing:-.045em;margin:20px 0}
+    .gradientText{background:linear-gradient(90deg,#f3f8fc,#75d9e8);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{max-width:660px;color:#c0d0df;font-size:17px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:12px;font-weight:750;font-size:14px;border:1px solid transparent;transition:.2s}
+    .btn.primary{background:var(--cyan);color:#071522}.btn.secondary{border-color:rgba(220,240,250,.24);background:rgba(255,255,255,.04);color:var(--ink)}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+    .heroVisual{min-height:320px;position:relative;border:1px solid rgba(180,225,238,.18);border-radius:26px;background:linear-gradient(150deg,rgba(101,213,232,.12),rgba(255,255,255,.025));overflow:hidden;display:grid;place-items:center}
+    .bridgeSketch{width:100%;max-width:560px;padding:20px}
+    .heroNote{position:absolute;bottom:18px;left:18px;background:rgba(5,17,29,.72);border:1px solid var(--line);border-radius:12px;padding:9px 12px;color:#c7d9e7;font-size:11px}
+    .section{padding:78px 0;border-bottom:1px solid var(--line)}
+    .sectionHead{max-width:760px;margin-bottom:32px}
+    .kicker{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    h2{font-size:clamp(28px,3.5vw,42px);line-height:1.15;letter-spacing:-.03em;margin:10px 0 14px}
+    h3{margin:0 0 9px;font-size:18px}
+    .sub{color:var(--muted);margin:0;font-size:15px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:linear-gradient(145deg,var(--panel),#0d1d30);border:1px solid var(--line);border-radius:18px;padding:23px}
+    .card .num{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.12em}
+    .card p{color:var(--muted);font-size:14px;margin:0}
+    .modelShell{border:1px solid rgba(101,213,232,.3);border-radius:20px;overflow:hidden;background:#d7e0e7;box-shadow:0 24px 70px rgba(0,0,0,.24)}
+    .modelBar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 17px;background:#102238;color:#eaf5fb;font-size:13px}
+    .modelBar span:last-child{color:#9db7c9;font-size:11px}
+    .modelFrame{display:block;width:100%;height:min(76vh,760px);min-height:540px;border:0;background:#cbd5e1}
+    .modelCaption{padding:12px 16px;background:#102238;color:#a9bdcf;font-size:12px}
+    .twoCol{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .component{display:flex;gap:15px;align-items:flex-start}
+    .icon{flex:0 0 42px;height:42px;border-radius:13px;background:rgba(101,213,232,.12);display:grid;place-items:center;color:var(--cyan);font-weight:900}
+    .component p{margin:0;color:var(--muted);font-size:14px}
+    .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:stretch}
+    .flowStep{position:relative;background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:14px;text-align:center}
+    .flowStep b{display:block;color:var(--cyan);font-size:13px;margin-bottom:5px}
+    .flowStep span{font-size:12px;color:var(--muted)}
+    .compareWrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+    table{width:100%;border-collapse:collapse;min-width:650px;background:var(--panel)}
+    th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-size:13px}
+    th{color:var(--cyan);background:#142b43}td{color:#c4d4e1}tr:last-child td{border-bottom:0}
+    .note{border-left:3px solid var(--gold);padding:14px 17px;background:rgba(243,200,120,.07);border-radius:0 12px 12px 0;color:#d7dce0;font-size:13px;margin-top:18px}
+    .benefitGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .benefit{padding:20px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+    .benefit strong{display:block;color:var(--gold);margin-bottom:7px}
+    .benefit p{margin:0;color:var(--muted);font-size:13px}
+    .refs{display:grid;gap:10px}
+    .ref{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:#c8d9e5;font-size:13px}
+    .ref small{display:block;color:var(--muted);margin-top:4px}
+    footer{padding:30px 0;color:#8da5b8;font-size:12px}
+    .footerRow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    [data-lang="my"]{display:none}
+    body.mm [data-lang="en"]{display:none}
+    body.mm [data-lang="my"]{display:initial}
+    body.mm div[data-lang="my"],body.mm p[data-lang="my"],body.mm h1[data-lang="my"],body.mm h2[data-lang="my"],body.mm h3[data-lang="my"],body.mm span[data-lang="my"]{display:block}
+    body.mm a[data-lang="my"],body.mm strong[data-lang="my"]{display:inline}
+    @media(max-width:900px){.heroGrid{grid-template-columns:1fr}.heroVisual{min-height:260px}.cards{grid-template-columns:1fr 1fr}.benefitGrid{grid-template-columns:1fr 1fr}.navlinks{display:none}.menuBtn{display:inline-block}.navlinks.open{display:flex;position:absolute;top:72px;left:0;right:0;padding:18px 22px;background:#0b1a2b;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}}
+    @media(max-width:620px){.wrap{width:min(100% - 28px,var(--max))}.hero{padding:62px 0 55px}.lead{font-size:15px}.section{padding:58px 0}.cards,.twoCol,.benefitGrid{grid-template-columns:1fr}.modelFrame{height:68vh;min-height:480px}.modelBar{align-items:flex-start;flex-direction:column;gap:2px}.flow{grid-template-columns:1fr 1fr}.brand span:last-child{font-size:13px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="BridgeLab home"><span class="brandmark">⌁</span><span>BRIDGELAB</span></a>
+    <nav class="navlinks" id="navlinks">
+      <a href="#overview" data-lang="en">Overview</a><a href="#overview" data-lang="my">မိတ်ဆက်</a>
+      <a href="#model" data-lang="en">3D Model</a><a href="#model" data-lang="my">3D မော်ဒယ်</a>
+      <a href="#engineering" data-lang="en">Engineering</a><a href="#engineering" data-lang="my">အင်ဂျင်နီယာ</a>
+      <a href="#comparison" data-lang="en">Comparison</a><a href="#comparison" data-lang="my">နှိုင်းယှဉ်ချက်</a>
+      <a href="#benefits" data-lang="en">Public Benefits</a><a href="#benefits" data-lang="my">လူထုအကျိုးကျေးဇူး</a>
+    </nav>
+    <div class="navright">
+      <button class="langbtn" id="langToggle" type="button" aria-label="Switch language">မြန်မာ</button>
+      <button class="menuBtn" id="menuBtn" type="button" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="wrap heroGrid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span><span data-lang="en">CIVIL & STRUCTURAL ENGINEERING</span><span data-lang="my">မြို့ပြနှင့် အဆောက်အအုံဆိုင်ရာ အင်ဂျင်နီယာပညာ</span></div>
+        <h1 data-lang="en">Explore the <span class="gradientText">Engineering</span> Behind a Cable-Stayed Bridge.</h1>
+        <h1 data-lang="my">Cable-Stayed Bridge တစ်စင်းရဲ့ <span class="gradientText">Engineering</span> ကို လေ့လာကြည့်ရအောင်။</h1>
+        <p class="lead" data-lang="en">An interactive learning space for understanding bridge components, load paths, structural choices and the benefits that infrastructure can bring to communities.</p>
+        <p class="lead" data-lang="my">တံတားအစိတ်အပိုင်းများ၊ Load Transfer လမ်းကြောင်း၊ Structural Design ရွေးချယ်မှုများနှင့် လူထုအတွက် အခြေခံအဆောက်အအုံ၏ အကျိုးကျေးဇူးများကို Interactive ပုံစံဖြင့် လေ့လာနိုင်မည့် နေရာတစ်ခုဖြစ်ပါတယ်။</p>
+        <div class="actions">
+          <a class="btn primary" href="#model"><span data-lang="en">Explore 3D Model</span><span data-lang="my">3D Model ကို လေ့လာမယ်</span> ↗</a>
+          <a class="btn secondary" href="#engineering"><span data-lang="en">Learn the Engineering</span><span data-lang="my">Engineering ကို လေ့လာမယ်</span></a>
+        </div>
+      </div>
+      <div class="heroVisual" aria-label="Stylized cable-stayed bridge illustration">
+        <svg class="bridgeSketch" viewBox="0 0 620 330" role="img" aria-label="Illustration of a cable-stayed bridge">
+          <defs><linearGradient id="deck" x1="0" x2="1"><stop stop-color="#65d5e8"/><stop offset="1" stop-color="#f3c878"/></linearGradient></defs>
+          <path d="M25 245 H595" stroke="url(#deck)" stroke-width="8" stroke-linecap="round"/>
+          <path d="M245 245 L245 55 M375 245 L375 55" stroke="#d8eaf3" stroke-width="12" stroke-linecap="round"/>
+          <path d="M245 60 L75 242 M245 60 L145 242 M245 60 L205 242 M375 60 L415 242 M375 60 L475 242 M375 60 L545 242" stroke="#65d5e8" stroke-width="2.2" opacity=".9"/>
+          <path d="M245 60 L245 245 M375 60 L375 245" stroke="#f3c878" stroke-width="2" opacity=".7"/>
+          <path d="M25 265 Q110 245 195 265 T365 265 T595 265" fill="none" stroke="#3b8196" stroke-width="2" opacity=".6"/>
+          <path d="M25 282 Q110 262 195 282 T365 282 T595 282" fill="none" stroke="#3b8196" stroke-width="2" opacity=".35"/>
+          <g fill="#a9bdcf" font-size="12" font-family="sans-serif"><text x="245" y="35" text-anchor="middle">Pylon</text><text x="310" y="230" text-anchor="middle">Bridge deck</text><text x="310" y="310" text-anchor="middle">Concept illustration · not to scale</text></g>
+        </svg>
+        <div class="heroNote" data-lang="en">Learn by exploring · Rotate · Zoom · Inspect</div>
+        <div class="heroNote" data-lang="my">ကိုယ်တိုင်လှည့်ကြည့်၊ Zoom ဆွဲပြီး လေ့လာပါ</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="overview">
+    <div class="wrap">
+      <div class="sectionHead">
+        <div class="kicker">01 / <span data-lang="en">INTRODUCTION</span><span data-lang="my">မိတ်ဆက်</span></div>
+        <h2 data-lang="en">What is a cable-stayed bridge?</h2><h2 data-lang="my">Cable-Stayed Bridge ဆိုတာဘာလဲ။</h2>
+        <p class="sub" data-lang="en">A cable-stayed bridge is a bridge in which the deck is directly supported by inclined cables connected to one or more towers, commonly called pylons. The cables transfer deck loads to the pylons, which then transmit forces to the foundations.</p>
+        <p class="sub" data-lang="my">Cable-Stayed Bridge ဆိုတာ Bridge Deck ကို Pylon လို့ခေါ်တဲ့ မျှော်စင်များနှင့် ချိတ်ဆက်ထားသော စောင်းနေသည့် Cable များက တိုက်ရိုက်ထောက်ပံ့ပေးသည့် တံတားအမျိုးအစားဖြစ်ပါတယ်။ Cable များက Deck ပေါ်ရှိ Load များကို Pylon ဆီပို့ဆောင်ပြီး Pylon မှတစ်ဆင့် Foundation ဆီသို့ Load များ ရောက်ရှိစေပါတယ်။</p>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="num">01 / DECK</div><h3 data-lang="en">Bridge Deck</h3><h3 data-lang="my">Bridge Deck (တံတားကြမ်းခင်း)</h3><p data-lang="en">The deck carries traffic and transfers its loads to the stay cables and supporting structure.</p><p data-lang="my">ယာဉ်များသွားလာသည့် အပိုင်းဖြစ်ပြီး ယာဉ်ဝန်နှင့် ကိုယ်ပိုင်အလေးချိန်များကို Cable နှင့် Support Structure များဆီ လွှဲပြောင်းပေးပါတယ်။</p></article>
+        <article class="card"><div class="num">02 / PYLON</div><h3 data-lang="en">Pylon / Tower</h3><h3 data-lang="my">Pylon (မျှော်စင်)</h3><p data-lang="en">The tower anchors the stay cables and carries forces down toward the foundation.</p><p data-lang="my">Stay Cable များ ချိတ်ဆက်ရာနေရာဖြစ်ပြီး သက်ရောက်လာသော Force များကို Foundation ဆီ ပို့ဆောင်ပေးပါတယ်။</p></article>
+        <article class="card"><div class="num">03 / STAY CABLES</div><h3 data-lang="en">Stay Cables</h3><h3 data-lang="my">Stay Cables (ထောက်ကြိုးများ)</h3><p data-lang="en">Inclined tension members that directly support the deck at selected points.</p><p data-lang="my">Deck ကို သတ်မှတ်ထားသော နေရာများတွင် တိုက်ရိုက်ထောက်ပံ့ပေးသည့် Tension ခံ အစိတ်အပိုင်းများဖြစ်ပါတယ်။</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="model">
+    <div class="wrap">
+      <div class="sectionHead">
+        <div class="kicker">02 / INTERACTIVE MODEL</div>
+        <h2 data-lang="en">Explore the 3D bridge model</h2><h2 data-lang="my">3D တံတားမော်ဒယ်ကို ကိုယ်တိုင်လေ့လာပါ</h2>
+        <p class="sub" data-lang="en">Use the built-in controls to rotate, zoom, switch camera views, inspect the substructure and explore the model's visual modes.</p>
+        <p class="sub" data-lang="my">Model ကို Mouse သို့မဟုတ် Touch ဖြင့် လှည့်ကြည့်နိုင်ပါတယ်။ Camera View များပြောင်းခြင်း၊ Foundation ကိုကြည့်ခြင်းနှင့် X-Ray Mode စသည့် Controls များကို အသုံးပြုနိုင်ပါတယ်။</p>
+      </div>
+      <div class="modelShell">
+        <div class="modelBar"><strong>3D Interactive Cable-Stayed Bridge Model</strong><span data-lang="en">Embedded from the original project file</span><span data-lang="my">မူရင်း 3D Project File ကို တိုက်ရိုက်ချိတ်ဆက်ထားသည်</span></div>
+        <iframe class="modelFrame" src="bridge-model.html" title="Interactive 3D cable-stayed bridge model" loading="lazy" allow="fullscreen"></iframe>
+        <div class="modelCaption" data-lang="en">Tip: Drag to rotate · Scroll or pinch to zoom · Use the model's Controls and Specs panels.</div>
+        <div class="modelCaption" data-lang="my">အသုံးပြုပုံ - Drag လုပ်ပြီး လှည့်ပါ · Scroll / Pinch ဖြင့် Zoom ဆွဲပါ · Model ထဲရှိ Controls နှင့် Specs ကို အသုံးပြုပါ။</div>
+      </div>
+      <div class="note"><strong data-lang="en">Model accuracy note:</strong><strong data-lang="my">Model နှင့်ပတ်သက်သည့် မှတ်ချက် -</strong> <span data-lang="en">The supplied 3D model currently depicts an A-shaped pylon configuration. This website keeps that model unchanged; the Inverted Y-shaped form is discussed as a separate engineering concept for comparison.</span><span data-lang="my">ပေးထားသော 3D Model တွင် လက်ရှိ A-shaped Pylon ပုံစံကို ပြသထားပါတယ်။ မူရင်း Model ကို မပြောင်းလဲဘဲ ထားရှိပြီး Inverted Y-shaped ပုံစံကို သီးခြား Engineering Concept အဖြစ် နှိုင်းယှဉ်ရှင်းပြထားပါတယ်။</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="engineering">
+    <div class="wrap">
+      <div class="sectionHead">
+        <div class="kicker">03 / STRUCTURAL ENGINEERING</div>
+        <h2 data-lang="en">How does the structure work?</h2><h2 data-lang="my">Structural System က ဘယ်လိုအလုပ်လုပ်သလဲ။</h2>
+        <p class="sub" data-lang="en">Understanding the load path is central to understanding a bridge. Loads move through connected structural elements rather than being carried by one component alone.</p>
+        <p class="sub" data-lang="my">Bridge တစ်စင်းရဲ့ အလုပ်လုပ်ပုံကို နားလည်ဖို့ Load Path ကို နားလည်ဖို့ အရေးကြီးပါတယ်။ Load များကို အစိတ်အပိုင်းတစ်ခုတည်းက ခံယူတာမဟုတ်ဘဲ ချိတ်ဆက်ထားတဲ့ Structural Elements များက အဆင့်ဆင့် လွှဲပြောင်းသယ်ဆောင်ပေးပါတယ်။</p>
+      </div>
+      <div class="flow">
+        <div class="flowStep"><b>01 · LOAD</b><span data-lang="en">Traffic + self-weight</span><span data-lang="my">ယာဉ်ဝန် + ကိုယ်ပိုင်အလေးချိန်</span></div>
+        <div class="flowStep"><b>02 · DECK</b><span data-lang="en">Deck distributes load</span><span data-lang="my">Deck မှ Load ဖြန့်ဝေခြင်း</span></div>
+        <div class="flowStep"><b>03 · CABLES / PYLON</b><span data-lang="en">Cables in tension; pylon carries forces</span><span data-lang="my">Cable တွင် Tension ဖြစ်ပြီး Pylon က Force များကို သယ်ဆောင်ခြင်း</span></div>
+        <div class="flowStep"><b>04 · FOUNDATION</b><span data-lang="en">Transfers forces to the ground</span><span data-lang="my">မြေသားဆီ Load လွှဲပြောင်းခြင်း</span></div>
+      </div>
+      <div class="twoCol" style="margin-top:20px">
+        <article class="card component"><div class="icon">↗</div><div><h3 data-lang="en">Tension in stay cables</h3><h3 data-lang="my">Stay Cable များတွင် Tension ဖြစ်ပေါ်ခြင်း</h3><p data-lang="en">Stay cables are tension members. Their force components support the deck and apply forces to the pylon.</p><p data-lang="my">Stay Cable များသည် Tension ခံရသော အစိတ်အပိုင်းများဖြစ်ပြီး ၎င်းတို့၏ Force Components များက Deck ကို ထောက်ပံ့ကာ Pylon ဆီသို့ Force သက်ရောက်စေပါတယ်။</p></div></article>
+        <article class="card component"><div class="icon">↓</div><div><h3 data-lang="en">Compression and bending in pylons</h3><h3 data-lang="my">Pylon တွင် Compression နှင့် Bending</h3><p data-lang="en">Pylons carry axial forces and bending effects. Their response depends on geometry, cable forces, restraint and loading.</p><p data-lang="my">Pylon များသည် Axial Force နှင့် Bending Effects များကို ခံယူရပါတယ်။ ၎င်းတို့၏ Structural Behaviour သည် Geometry၊ Cable Force၊ Support Condition နှင့် Loading များအပေါ် မူတည်ပါတယ်။</p></div></article>
+        <article class="card component"><div class="icon">⌁</div><div><h3 data-lang="en">Deck behaviour</h3><h3 data-lang="my">Deck ၏ Structural Behaviour</h3><p data-lang="en">The deck resists local bending and shear while distributing loads between cable support points.</p><p data-lang="my">Deck သည် Cable Support Points များအကြား Load ဖြန့်ဝေပေးရင်း Local Bending နှင့် Shear များကို ခံနိုင်ရည်ရှိရပါတယ်။</p></div></article>
+        <article class="card component"><div class="icon">▤</div><div><h3 data-lang="en">Foundation response</h3><h3 data-lang="my">Foundation ၏ တုံ့ပြန်မှု</h3><p data-lang="en">Foundations transfer structural forces into the ground. Their design depends on geotechnical conditions and the load combinations.</p><p data-lang="my">Foundation များသည် Structural Force များကို မြေသားဆီ လွှဲပြောင်းပေးပါတယ်။ Design ပြုလုပ်ရာတွင် Geotechnical Condition နှင့် Load Combination များကို ထည့်သွင်းစဉ်းစားရပါတယ်။</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="sectionHead"><div class="kicker">04 / DESIGN RATIONALE</div><h2 data-lang="en">Why choose an inverted Y-shaped pylon?</h2><h2 data-lang="my">Inverted Y-shaped Pylon ကို ဘာကြောင့်ရွေးချယ်နိုင်သလဲ။</h2><p class="sub" data-lang="en">Pylon shape is a structural design decision, not simply an architectural preference. A suitable form must work with the bridge span, cable arrangement, deck geometry, foundation conditions, seismic demand and construction constraints.</p><p class="sub" data-lang="my">Pylon ပုံစံရွေးချယ်ခြင်းသည် အလှအပအတွက်သာမဟုတ်ဘဲ Structural Design ဆိုင်ရာ ဆုံးဖြတ်ချက်တစ်ခုဖြစ်ပါတယ်။ Bridge Span၊ Cable Arrangement၊ Deck Geometry၊ Foundation Condition၊ Earthquake Demand နှင့် Construction Constraint များနှင့် ကိုက်ညီရပါမယ်။</p></div>
+      <div class="cards">
+        <article class="card"><div class="num">STRUCTURAL</div><h3 data-lang="en">Geometry and stiffness</h3><h3 data-lang="my">Geometry နှင့် Stiffness</h3><p data-lang="en">The inclined legs and branching region can be proportioned to provide a suitable structural arrangement. Actual stiffness must be verified by analysis.</p><p data-lang="my">စောင်းနေသော Leg များနှင့် ခွဲထွက်သည့်နေရာကို သင့်တော်သည့် Structural Arrangement ရရှိစေရန် Design လုပ်နိုင်ပါတယ်။ အမှန်တကယ်ရရှိမည့် Stiffness ကို Analysis ဖြင့် စစ်ဆေးရပါမယ်။</p></article>
+        <article class="card"><div class="num">FUNCTIONAL</div><h3 data-lang="en">Cable and deck integration</h3><h3 data-lang="my">Cable နှင့် Deck ပေါင်းစပ်မှု</h3><p data-lang="en">The pylon form can be coordinated with cable anchorage locations and the deck support arrangement.</p><p data-lang="my">Pylon ပုံစံကို Cable Anchorage တည်နေရာများနှင့် Deck Support Arrangement တို့နှင့် ကိုက်ညီအောင် ပေါင်းစပ်စီစဉ်နိုင်ပါတယ်။</p></article>
+        <article class="card"><div class="num">ARCHITECTURAL</div><h3 data-lang="en">Distinctive identity</h3><h3 data-lang="my">ထူးခြားသော ပုံရိပ်</h3><p data-lang="en">A distinctive pylon can contribute to a bridge's visual identity and become a recognizable local landmark.</p><p data-lang="my">ထူးခြားသော Pylon Design သည် တံတား၏ မြင်ကွင်းပိုင်းဆိုင်ရာ Identity ကို ဖန်တီးပေးနိုင်ပြီး ဒေသ၏ အမှတ်အသားတစ်ခု ဖြစ်လာနိုင်ပါတယ်။</p></article>
+      </div>
+      <div class="note"><strong data-lang="en">Important:</strong><strong data-lang="my">အရေးကြီးချက် -</strong> <span data-lang="en">An inverted Y shape is not automatically safer, cheaper or stiffer than every alternative. Its suitability must be demonstrated for the specific project using structural, seismic, wind, geotechnical and cost assessments.</span><span data-lang="my">Inverted Y ပုံစံဖြစ်ရုံနဲ့ အခြားပုံစံအားလုံးထက် ပိုလုံခြုံ၊ ပိုသက်သာ၊ ပိုတောင့်တင်းတယ်လို့ မဆိုနိုင်ပါဘူး။ သက်ဆိုင်ရာ Project အတွက် Structural၊ Seismic၊ Wind၊ Geotechnical နှင့် Cost Assessment များဖြင့် သင့်လျော်မှုကို သက်သေပြရပါမယ်။</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="comparison">
+    <div class="wrap">
+      <div class="sectionHead"><div class="kicker">05 / COMPARATIVE STUDY</div><h2 data-lang="en">Different bridge systems, different design priorities</h2><h2 data-lang="my">တံတားအမျိုးအစားအလိုက် မတူညီသော Design ဦးစားပေးချက်များ</h2><p class="sub" data-lang="en">No bridge type is best in every situation. Selection depends on span, site conditions, navigation clearance, foundation, construction method, maintenance and whole-life cost.</p><p class="sub" data-lang="my">တံတားအမျိုးအစားတစ်ခုတည်းက အခြေအနေတိုင်းအတွက် အကောင်းဆုံးမဟုတ်ပါဘူး။ Span၊ Site Condition၊ Navigation Clearance၊ Foundation၊ Construction Method၊ Maintenance နှင့် Life-Cycle Cost များအပေါ် မူတည်ပြီး ရွေးချယ်ရပါတယ်။</p></div>
+      <div class="compareWrap">
+        <table>
+          <thead><tr><th>Bridge system</th><th data-lang="en">Typical strengths</th><th data-lang="my">အဓိကအားသာချက်များ</th><th data-lang="en">Design considerations</th><th data-lang="my">ထည့်သွင်းစဉ်းစားရန်</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Girder / Beam</strong></td><td data-lang="en">Straightforward structural form; practical for many short and medium spans.</td><td data-lang="my">ရိုးရှင်းသော Structural Form ဖြစ်ပြီး Short နှင့် Medium Span များအတွက် အသုံးဝင်သည်။</td><td data-lang="en">Longer spans may require deeper girders or more supports.</td><td data-lang="my">Span ရှည်လာပါက Girder ပိုနက်ရန် သို့မဟုတ် Support ပိုလိုရန် ဖြစ်နိုင်သည်။</td></tr>
+            <tr><td><strong>Arch</strong></td><td data-lang="en">Uses compression action and can create an open crossing.</td><td data-lang="my">Compression Action ကို အသုံးချပြီး အောက်ပိုင်းဖြတ်သန်းနေရာကို ဖွင့်ထားနိုင်သည်။</td><td data-lang="en">Abutments and foundations must resist arch thrust.</td><td data-lang="my">Abutment နှင့် Foundation များက Arch Thrust ကို ခံနိုင်ရမည်။</td></tr>
+            <tr><td><strong>Cable-stayed</strong></td><td data-lang="en">Direct cable support; effective for many medium-to-long spans.</td><td data-lang="my">Cable များက Deck ကို တိုက်ရိုက်ထောက်ပံ့ပြီး Medium-to-Long Span များအတွက် အသုံးဝင်သည်။</td><td data-lang="en">Pylon, cable, deck interaction and cable maintenance need careful design.</td><td data-lang="my">Pylon၊ Cable၊ Deck တို့၏ အပြန်အလှန်သက်ရောက်မှုနှင့် Cable Maintenance ကို သေချာစီမံရမည်။</td></tr>
+            <tr><td><strong>Suspension</strong></td><td data-lang="en">Suitable for very long main spans.</td><td data-lang="my">အလွန်ရှည်လျားသော Main Span များအတွက် သင့်တော်နိုင်သည်။</td><td data-lang="en">Main cables, anchorages, towers and deck stability are major considerations.</td><td data-lang="my">Main Cable၊ Anchorage၊ Tower နှင့် Deck Stability တို့သည် အရေးကြီးသော Design အချက်များဖြစ်သည်။</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:28px" data-lang="en">Pylon shape comparison</h3><h3 style="margin-top:28px" data-lang="my">Pylon ပုံစံများ နှိုင်းယှဉ်ခြင်း</h3>
+      <div class="cards">
+        <article class="card"><div class="num">H-SHAPED</div><p data-lang="en">A twin-leg tower often connected by crossbeams. Its behaviour depends on leg spacing, crossbeam stiffness and restraint.</p><p data-lang="my">Leg နှစ်ချောင်းကို Crossbeam ဖြင့် ချိတ်ဆက်ထားလေ့ရှိသည်။ Leg အကွာအဝေး၊ Crossbeam Stiffness နှင့် Restraint များအပေါ် မူတည်သည်။</p></article>
+        <article class="card"><div class="num">A-SHAPED</div><p data-lang="en">Inclined legs form an A-like frame. It can provide a useful transverse arrangement, depending on geometry and loading.</p><p data-lang="my">စောင်းနေသော Leg များဖြင့် A ပုံစံ Frame ဖွဲ့စည်းထားသည်။ Geometry နှင့် Loading အပေါ်မူတည်ပြီး Transverse Arrangement အတွက် အသုံးဝင်နိုင်သည်။</p></article>
+        <article class="card"><div class="num">INVERTED Y</div><p data-lang="en">A single upper stem branches into two lower legs. The branching zone and combined axial-bending response require careful detailing and analysis.</p><p data-lang="my">အပေါ်ပိုင်း Stem တစ်ခုမှ အောက်ပိုင်း Leg နှစ်ခုအဖြစ် ခွဲထွက်သည်။ ခွဲထွက်သည့်နေရာနှင့် Axial-Bending ပေါင်းစပ်သက်ရောက်မှုကို အသေးစိတ် Analysis လုပ်ရန်လိုသည်။</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="analysis">
+    <div class="wrap">
+      <div class="sectionHead"><div class="kicker">06 / ENGINEERING CHECKS</div><h2 data-lang="en">What should engineers evaluate?</h2><h2 data-lang="my">Engineer များ ဘာတွေကို စစ်ဆေးသင့်သလဲ။</h2><p class="sub" data-lang="en">A conceptual model helps explain the system, but engineering decisions require calculations, verified assumptions, codes and project-specific analysis.</p><p class="sub" data-lang="my">Conceptual Model သည် System ကို ရှင်းပြရာတွင် အထောက်အကူပြုသော်လည်း Engineering ဆုံးဖြတ်ချက်များအတွက် Calculation၊ မှန်ကန်သော Assumption၊ Design Code နှင့် Project-specific Analysis များ လိုအပ်ပါတယ်။</p></div>
+      <div class="cards">
+        <article class="card"><h3>Axial Force</h3><p data-lang="en">Evaluate compression or tension in structural members.</p><p data-lang="my">Structural Member များအတွင်း Compression သို့မဟုတ် Tension ကို စစ်ဆေးခြင်း။</p></article>
+        <article class="card"><h3>Bending Moment</h3><p data-lang="en">Check bending demand in pylons, deck and other members.</p><p data-lang="my">Pylon၊ Deck နှင့် အခြား Member များ၏ Bending Demand ကို စစ်ဆေးခြင်း။</p></article>
+        <article class="card"><h3>Shear Force</h3><p data-lang="en">Assess shear demand and resistance in relevant elements.</p><p data-lang="my">သက်ဆိုင်ရာ Element များ၏ Shear Demand နှင့် Resistance ကို စစ်ဆေးခြင်း။</p></article>
+        <article class="card"><h3>Cable Tension</h3><p data-lang="en">Check cable forces, anchorage details and service behaviour.</p><p data-lang="my">Cable Force၊ Anchorage Detail နှင့် အသုံးပြုနေစဉ် Behaviour ကို စစ်ဆေးခြင်း။</p></article>
+        <article class="card"><h3>Deck Deflection</h3><p data-lang="en">Assess displacement and serviceability under relevant load combinations.</p><p data-lang="my">သက်ဆိုင်ရာ Load Combination များအောက်တွင် ရွေ့လျားမှုနှင့် Serviceability ကို စစ်ဆေးခြင်း။</p></article>
+        <article class="card"><h3>Dynamic Response</h3><p data-lang="en">Evaluate vibration, wind effects and seismic response.</p><p data-lang="my">Vibration၊ Wind Effect နှင့် Seismic Response များကို စစ်ဆေးခြင်း။</p></article>
+      </div>
+      <div class="note"><strong data-lang="en">Educational scope:</strong><strong data-lang="my">ပညာရေးဆိုင်ရာ အသုံးပြုမှု -</strong> <span data-lang="en">The 3D file is a visual/educational model, not a validated structural analysis model. Do not use its displayed geometry or dimensions as construction design data.</span><span data-lang="my">3D File သည် Visual နှင့် Educational Model ဖြစ်ပြီး အတည်ပြုထားသော Structural Analysis Model မဟုတ်ပါ။ ၎င်းတွင်ပြသထားသော Geometry သို့မဟုတ် Dimension များကို တည်ဆောက်ရေး Design Data အဖြစ် တိုက်ရိုက်မသုံးသင့်ပါ။</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="benefits">
+    <div class="wrap">
+      <div class="sectionHead"><div class="kicker">07 / SOCIAL IMPACT</div><h2 data-lang="en">How can a bridge benefit the public?</h2><h2 data-lang="my">တံတားတစ်စင်းက လူထုအတွက် ဘယ်လိုအကျိုးရှိနိုင်သလဲ။</h2><p class="sub" data-lang="en">The value of infrastructure is measured not only by its structure, but also by how it improves access, opportunity and resilience for the communities it serves.</p><p class="sub" data-lang="my">အခြေခံအဆောက်အအုံတစ်ခု၏ တန်ဖိုးကို Structural ပိုင်းတစ်ခုတည်းဖြင့် မတိုင်းတာနိုင်ပါဘူး။ ဝန်ဆောင်မှုများ၊ အခွင့်အလမ်းများနှင့် ဒေသခံလူထု၏ ခံနိုင်ရည်ကို ဘယ်လောက်တိုးတက်စေသလဲဆိုတာလည်း အရေးကြီးပါတယ်။</p></div>
+      <div class="benefitGrid">
+        <article class="benefit"><strong data-lang="en">Connectivity</strong><strong data-lang="my">ဆက်သွယ်ရေး</strong><p data-lang="en">Can connect communities and reduce detours or travel barriers.</p><p data-lang="my">ဒေသများကို ချိတ်ဆက်ပေးပြီး လမ်းခရီးအကွာအဝေးနှင့် သွားလာရေးအခက်အခဲများကို လျှော့ချနိုင်သည်။</p></article>
+        <article class="benefit"><strong data-lang="en">Economy</strong><strong data-lang="my">စီးပွားရေး</strong><p data-lang="en">Can improve the movement of goods, services and workers.</p><p data-lang="my">ကုန်ပစ္စည်း၊ ဝန်ဆောင်မှုနှင့် အလုပ်သမားများ သွားလာပို့ဆောင်မှုကို ကောင်းမွန်စေနိုင်သည်။</p></article>
+        <article class="benefit"><strong data-lang="en">Public Services</strong><strong data-lang="my">ပြည်သူ့ဝန်ဆောင်မှု</strong><p data-lang="en">Can improve access to schools, hospitals and emergency services.</p><p data-lang="my">ကျောင်း၊ ဆေးရုံနှင့် အရေးပေါ်ဝန်ဆောင်မှုများသို့ သွားလာရလွယ်ကူစေနိုင်သည်။</p></article>
+        <article class="benefit"><strong data-lang="en">Navigation</strong><strong data-lang="my">ရေလမ်းသွားလာမှု</strong><p data-lang="en">With suitable span and clearance, a bridge can maintain a navigable waterway.</p><p data-lang="my">Span နှင့် Clearance သင့်တော်ပါက ရေလမ်းသွားလာမှုကို ဆက်လက်ထိန်းသိမ်းနိုင်သည်။</p></article>
+      </div>
+      <div class="note"><strong data-lang="en">Balance the benefits:</strong><strong data-lang="my">အကျိုးကျေးဇူးနှင့်အတူ -</strong> <span data-lang="en">Projects should also assess environmental impacts, land acquisition, construction disruption, long-term maintenance and equitable access.</span><span data-lang="my">ပတ်ဝန်းကျင်ထိခိုက်မှု၊ မြေယာရယူမှု၊ ဆောက်လုပ်ရေးကာလ အနှောင့်အယှက်၊ ရေရှည်ထိန်းသိမ်းမှုနှင့် လူတိုင်းတန်းတူအသုံးပြုနိုင်မှုတို့ကိုလည်း စစ်ဆေးသင့်ပါတယ်။</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="references">
+    <div class="wrap">
+      <div class="sectionHead"><div class="kicker">08 / FURTHER LEARNING</div><h2 data-lang="en">References & further study</h2><h2 data-lang="my">ကိုးကားရန်နှင့် ဆက်လက်လေ့လာရန်</h2><p class="sub" data-lang="en">Use authoritative bridge design manuals, applicable design codes and peer-reviewed research for detailed design decisions. The following are useful starting points.</p><p class="sub" data-lang="my">အသေးစိတ် Design ဆုံးဖြတ်ချက်များအတွက် ယုံကြည်စိတ်ချရသော Bridge Design Manual၊ သက်ဆိုင်ရာ Design Code နှင့် Peer-reviewed Research များကို အသုံးပြုပါ။ အောက်ပါနေရာများမှ စတင်လေ့လာနိုင်ပါတယ်။</p></div>
+      <div class="refs">
+        <a class="ref" href="https://www.fhwa.dot.gov/bridge/" target="_blank" rel="noopener">Federal Highway Administration (FHWA) – Bridge Engineering Resources <small>Bridge design, inspection and engineering guidance.</small></a>
+        <a class="ref" href="https://www.fhwa.dot.gov/bridge/construction/" target="_blank" rel="noopener">FHWA – Bridge Construction <small>Bridge construction-related technical resources.</small></a>
+        <a class="ref" href="https://www.fib-international.org/" target="_blank" rel="noopener">fib – International Federation for Structural Concrete <small>Technical publications and structural concrete knowledge.</small></a>
+        <a class="ref" href="https://www.istructe.org/" target="_blank" rel="noopener">Institution of Structural Engineers (IStructE) <small>Structural engineering knowledge and professional resources.</small></a>
+      </div>
+      <p class="sub" style="margin-top:18px;font-size:12px" data-lang="en">Note: This learning website provides general educational explanations. Always consult the governing standards and qualified engineers for real projects.</p>
+      <p class="sub" style="margin-top:18px;font-size:12px" data-lang="my">မှတ်ချက် - ဤ Website သည် ယေဘုယျပညာရေးဆိုင်ရာ ရှင်းလင်းချက်များကိုသာ ပေးထားခြင်းဖြစ်ပါတယ်။ လက်တွေ့ Project များအတွက် သက်ဆိုင်ရာ Design Standard များနှင့် အရည်အချင်းပြည့်မီသော Engineer များကို အမြဲတိုင်ပင်ပါ။</p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap footerRow"><span>© <span id="year"></span> BridgeLab · Civil & Structural Engineering Learning Project</span><span data-lang="en">Built for learning, exploration and engineering curiosity.</span><span data-lang="my">လေ့လာသင်ယူမှုနှင့် Engineering စူးစမ်းလေ့လာမှုအတွက် ဖန်တီးထားသည်။</span></div></footer>
+<script>
+  const toggle = document.getElementById('langToggle');
+  const menuBtn = document.getElementById('menuBtn');
+  const nav = document.getElementById('navlinks');
+  let language = 'en';
+  function setLanguage(next) {
+    language = next;
+    document.body.classList.toggle('mm', language === 'my');
+    document.documentElement.lang = language === 'my' ? 'my' : 'en';
+    toggle.textContent = language === 'my' ? 'English' : 'မြန်မာ';
+    toggle.setAttribute('aria-label', language === 'my' ? 'Switch to English' : 'မြန်မာဘာသာသို့ ပြောင်းရန်');
+  }
+  toggle.addEventListener('click', () => setLanguage(language === 'en' ? 'my' : 'en'));
+  menuBtn.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
