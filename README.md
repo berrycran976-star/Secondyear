@@ -2,7 +2,7 @@ BridgeLab — Cable-Stayed Bridge Engineering Explorer
 A bilingual (English / Myanmar) static educational website for GitHub Pages.
 Files
 index.html — landing page and educational content.
-bridge-model.html — your original interactive Three.js model, preserved without changing its A-shaped pylon geometry.
+bridge-model.html — your original interactive Three.js model, preserved without changing its inverted-Y-shaped pylon geometry.
 assets/ — reserved for images and other static assets.
 Run locally
 Open index.html in a modern browser. The 3D model is embedded from bridge-model.html using an iframe. Internet access is required for the original model's CDN libraries (Three.js, Tailwind CSS, Font Awesome and Google Fonts).
