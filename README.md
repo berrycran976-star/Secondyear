@@ -14,6 +14,6 @@ Under Build and deployment, choose Deploy from a branch.
 Select the main branch and / (root), then save.
 Wait for the Pages deployment to finish. Your site URL will appear in the Pages section.
 Important engineering note
-The supplied 3D model represents an A-shaped pylon, not an inverted Y-shaped pylon. This project intentionally keeps the original model unchanged and discusses the inverted Y form separately as an engineering concept. The 3D model is a visualization for learning, not a validated structural analysis or construction design model.
+The supplied 3D model represents an inverted Y-shaped pylon. This project intentionally keeps the original model unchanged and discusses the inverted Y form separately as an engineering concept. The 3D model is a visualization for learning, not a validated structural analysis or construction design model.
 Editing content
 Most page content is in index.html. The language switcher uses data-lang="en" and data-lang="my" attributes. Add matching English and Myanmar text when editing a section.
